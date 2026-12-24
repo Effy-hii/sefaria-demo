@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>לעזור ללומד לראות את הסוגיה · הנותן בים דרך</title>
+<style>
+@font-face{font-family:Rubik;src:url("site/assets/fonts/rubik-hebrew.woff2") format("woff2");font-weight:300 900;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Rubik;src:url("site/assets/fonts/rubik-latin.woff2") format("woff2");font-weight:300 900}
+@font-face{font-family:"Noto Serif Hebrew";src:url("site/assets/fonts/noto-serif-hebrew.woff2") format("woff2");font-weight:100 900}
+:root{--navy:#18345d;--ink:#1c1c1c;--mute:#5a5f66;--line:#e2e1dc;--soft:#f7f7f4;--map:#a94f35;--map-soft:#fbf1ec;--hi:#f8ddd1}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Rubik,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--map)}
+:focus-visible{outline:3px solid #4a7fc1;outline-offset:2px}
+[hidden]{display:none!important}
+.bar{background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px 24px;padding:0 24px;flex-wrap:wrap}
+.bar strong{font-size:16px;font-weight:600}
+.tabs{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:4px solid transparent;padding:13px 14px 9px;font-size:16px;white-space:nowrap;color:#dbe3ef}
+.tabs button:hover{color:#fff}
+.tabs button[aria-selected=true]{color:#fff;border-color:#f0b9a5;font-weight:600}
+.tabs :focus-visible{outline-color:#fff;outline-offset:-4px}
+.bar small{font-size:13px;color:#dbe3ef}
+.win{overflow:auto;min-height:0;height:100%}
+.in{max-width:1180px;margin:0 auto;padding:26px 32px 48px}
+h1{font-size:30px;line-height:1.25;margin:0 0 6px;font-weight:600;text-wrap:balance}
+.lead{font-size:18px;color:var(--mute);margin:0 0 20px;max-width:70ch}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.src{font-size:13.5px;color:var(--mute);margin:20px 0 0}
+.btn{display:inline-block;background:#fff;border:1px solid var(--map);color:var(--map);border-radius:99px;padding:7px 18px;font-size:16px;font-weight:500;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--map-soft)}
+.btn.full{background:var(--map);color:#fff}.btn.full:hover{background:#8f4029}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.sw{flex:none;display:flex;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:4px}
+.sw button{border:0;background:none;border-radius:99px;padding:7px 18px;font-size:16px;white-space:nowrap}
+.sw button[aria-pressed=true]{background:var(--navy);color:#fff;font-weight:500}
+.sw button.add[aria-pressed=true]{background:var(--map)}
+/* vision */
+.vtop{background:var(--navy);color:#fff;text-align:center;padding:26px 24px 24px}
+.logo{display:block;height:58px;margin:0 auto 20px}
+.vtop h1{font-weight:500;margin:0}
+.vtop q{display:block;quotes:none;font-size:clamp(26px,3.1vw,42px);line-height:1.2}
+.vtop h1 span{display:block;font-size:clamp(20px,2vw,27px);margin-top:8px}
+.vtop p{font-size:18px;color:#dbe3ef;margin:10px 0 0}
+#w-vision figure{margin:0 auto;padding:18px 24px 0;max-width:min(1240px,max(420px,calc((100vh - 412px)*2.65)))}
+#w-vision img{display:block;width:100%;height:auto}
+#w-vision figcaption{text-align:center;font-size:17px;margin-top:10px}
+#w-vision .src{text-align:center;margin:8px 24px 28px}
+table{width:100%;border-collapse:collapse}
+th{text-align:start;font-size:15px;color:var(--mute);font-weight:500;padding:6px 0 8px}
+td{border-top:1px solid var(--line);padding:9px 0 9px 24px;font-size:17px;vertical-align:middle}
+td:last-child{padding-left:0;width:1%}
+td small{display:block;color:var(--mute);font-size:14px}
+.gem{padding-block:20px 22px}.gem svg{display:block;margin:0 auto 12px}
+.hard{padding-top:22px;padding-bottom:24px;max-width:1080px}
+.hard h2{font-size:clamp(23px,2.3vw,30px);font-weight:600;text-align:center;margin:0 0 18px;line-height:1.3;text-wrap:balance}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.two h3{font-size:20px;font-weight:600;color:var(--navy);margin:0;padding-bottom:8px;border-bottom:2px solid var(--navy)}
+.two .now h3{color:var(--map);border-color:var(--map)}
+.two ul{list-style:none;margin:0;padding:0;font-size:18px}.two li{padding:9px 0;border-bottom:1px solid var(--line)}.two b{font-weight:600}
+.bridge{text-align:center;font-size:21px;font-weight:500;margin:20px 0 0}
+.hard .src{text-align:center;margin-top:8px}
+/* today */
+.today{display:grid;grid-template-columns:minmax(0,1fr) 210px 380px;border:1px solid var(--line);border-top:5px solid #ccb479;height:max(520px,calc(100vh - 235px))}
+.today>div{overflow:auto;min-width:0}
+.daf{padding:14px 52px 24px 26px;position:relative}
+.daf h2{font:500 18px "Noto Serif Hebrew",serif;text-align:center;margin:0 0 10px}
+.txt{font:400 21px/2 "Noto Serif Hebrew",serif;text-align:justify;margin:0}
+.txt i{position:absolute;right:12px;white-space:nowrap;font:400 13px/3.2 Rubik,sans-serif;color:var(--mute)}
+.txt .sel{background:#e4effb}
+.show .txt .ours{background:var(--hi)}
+.tools{border-inline:1px solid var(--line);background:var(--soft);padding:14px 16px}
+.tools h2,.miss h2{font-size:17px;font-weight:600;margin:0 0 6px}
+.tools ul{list-style:none;margin:0;padding:0;font-size:15px}
+.tools li{padding:6px 0;border-bottom:1px solid var(--line);color:#44484e}
+.tools li.g{color:var(--mute);font-size:13px;padding-top:12px}
+.miss{padding:14px 20px 20px}
+.miss ol{list-style:none;margin:0;padding:0}
+.miss li{border-bottom:1px solid var(--line)}
+.miss li>button{display:flex;gap:10px;align-items:center;width:100%;text-align:start;background:none;border:0;padding:9px 0;font-size:16.5px;font-weight:500}
+.miss b{flex:none;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--map);color:var(--map);font-size:14px}
+.miss [aria-expanded=true] b{background:var(--map);color:#fff}
+.miss li div{padding:0 37px 12px 0;font-size:15.5px}
+.miss li p{margin:0 0 6px}
+.miss li .t{color:var(--map);font-weight:500}
+.has{font-size:15px;color:var(--mute);margin:0 0 10px}
+.key{background:var(--map-soft);border-radius:10px;padding:11px 14px;font-size:15.5px;margin:14px 0 0}
+/* tractate, chapter */
+.dapim{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px;font-family:"Noto Serif Hebrew",serif}
+.dapim span{background:var(--soft);min-width:52px;text-align:center;padding:6px 4px;font-size:15px}
+.old h2{font:500 20px "Noto Serif Hebrew",serif;margin:10px 0 4px}
+.group{font-size:16px;font-weight:600;color:var(--map);margin:18px 0 2px;padding-bottom:5px;border-bottom:2px solid var(--map)}
+.chap{display:grid;grid-template-columns:34px 170px 1fr auto auto;gap:16px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-size:16.5px;width:100%;background:none;border-width:0 0 1px;text-align:start}
+.chap strong{font-weight:600}.chap em{font-style:normal;color:var(--mute);font-size:15px;white-space:nowrap}
+button.chap{background:var(--map-soft)}button.chap:hover{background:var(--hi)}
+.facts{display:flex;gap:32px;flex-wrap:wrap;margin:0 0 4px;font-size:16px}
+.facts b{font-size:23px;font-weight:600;color:var(--navy)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:11px 0;font-size:18px;font-weight:500}
+summary span{color:var(--mute);font-size:15px;font-weight:400;margin-right:8px}
+.sug{columns:2;column-gap:40px;list-style:none;margin:0;padding:0 24px 14px 0;font-size:16px}
+.sug li{break-inside:avoid;padding:5px 0;display:flex;gap:10px}
+.sug i{font-style:normal;color:var(--mute);min-width:22px}
+.sug button{background:var(--map);color:#fff;border:0;border-radius:99px;padding:3px 14px;text-align:start}
+/* sugya */
+#w-sugya:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+#hint{flex:1}
+.strip{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:10px 28px;background:var(--map-soft);font-size:16px}
+iframe{border:0;width:100%;height:100%;display:block;background:#fff}
+/* gates */
+.q{list-style:none;margin:22px 0 0;padding:0}
+.q button{display:flex;justify-content:space-between;gap:20px;align-items:baseline;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 4px;text-align:start;font-size:21px;font-weight:500}
+.q button:hover{background:var(--map-soft)}
+.q span{font-size:15px;color:var(--mute);font-weight:400}
+.q .st{color:var(--map)}
+/* next step */
+.link{margin-top:22px}.link summary{cursor:pointer;font-size:17px;font-weight:500;color:var(--map);padding:6px 0}
+.plan{margin:0}
+.plan div{display:grid;grid-template-columns:190px 1fr;gap:24px;padding:14px 0;border-top:1px solid var(--line);font-size:19px}
+.plan dt{font-weight:600;color:var(--map)}.plan dd{margin:0}
+.plan small{display:block;font-size:15.5px;color:var(--mute);margin-top:3px}
+.final{background:var(--navy);color:#fff;border-radius:14px;padding:26px 32px;margin:20px 0 0;font-size:31px;font-weight:500;line-height:1.3;text-wrap:balance}
+dialog{width:96vw;height:94vh;max-width:none;max-height:none;border:0;border-radius:12px;padding:0;overflow:hidden}
+dialog[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+dialog::backdrop{background:rgba(15,28,50,.6)}
+.vh{display:flex;align-items:center;gap:14px;padding:9px 18px;border-bottom:1px solid var(--line)}
+.vh strong{flex:1;font-size:17px}
+@media(max-width:1000px){
+ .in{padding:20px 16px 40px}h1{font-size:25px}.head{display:block}.sw{display:inline-flex;margin-bottom:16px}
+ .today{display:block;height:auto}.tools{border:0;border-block:1px solid var(--line)}
+ .chap{grid-template-columns:26px 1fr auto;gap:4px 10px}.chap>span:nth-child(3){grid-column:2/-1;grid-row:2}.chap em:last-child{display:none}
+ .sug{columns:1}.bar small{display:none}.strip{display:block;padding:10px 16px}.strip .acts{margin-top:8px}
+ table,tbody,tr,td{display:block}thead{display:none}td{padding:4px 0;border:0;width:auto!important}tr{display:block;border-top:1px solid var(--line);padding:12px 0}
+ .plan div{grid-template-columns:1fr;gap:2px}.final{font-size:24px;padding:20px}
+ #hint{display:none}.strip .sw{margin-bottom:4px}
+ .two{grid-template-columns:1fr;gap:24px}
+ .logo{height:44px}.vtop p{font-size:16px}#w-vision figure{padding:16px 8px 0}
+ .q button{font-size:18px;flex-wrap:wrap;gap:2px 16px}
+}
+</style>
+</head>
+<body>
+<div class="bar"><strong>הנותן בים דרך</strong>
+<div class="tabs" role="tablist" aria-label="חלונות ההדמיה">
+<button role="tab" id="t-vision" aria-controls="w-vision">החזון</button>
+<button role="tab" id="t-gem" aria-controls="w-gem">היהלום</button>
+<button role="tab" id="t-today" aria-controls="w-today">מה יש ומה חסר</button>
+<button role="tab" id="t-tractate" aria-controls="w-tractate">המסכת</button>
+<button role="tab" id="t-chapter" aria-controls="w-chapter">הפרק</button>
+<button role="tab" id="t-sugya" aria-controls="w-sugya">הסוגיה עם מפה</button>
+<button role="tab" id="t-gates" aria-controls="w-gates">השערים</button>
+<button role="tab" id="t-next" aria-controls="w-next">הצעד הבא</button>
+</div><small>הדמיה להמחשה. לא מוצר של ספריא.</small></div>
+<main style="min-height:0">
+
+<section class="win" id="w-vision" role="tabpanel" aria-labelledby="t-vision">
+<div class="vtop"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="249.24 259.88 110.76 29.51" fill="#fff" role="img" aria-label="Sefaria"><path fill-rule="nonzero" d="M272.564 278.820C271.801 282.403 269.208 283.924 263.434 283.924C249.243 283.924 254.272 272.519 256.255 270.168C257.087 269.126 257.671 268.267 259.786 268.267L263.814 268.267C269.428 268.267 270.497 268.534 271.905 271.404C272.665 272.950 273.105 276.286 272.564 278.826M274.087 271.705C273.613 268.641 272.995 265.309 270.333 263.468C268.721 262.346 267.057 262.264 265.198 262.264C263.931 262.264 259.461 262.210 257.503 262.210C255.603 262.210 254.335 260.645 254.335 259.885C253.097 261.402 252.148 263.078 252.482 265.106C252.780 266.931 254.031 268.096 255.862 268.328C253.786 271.258 251.911 274.632 252.004 278.205C252.061 280.458 252.577 289.395 262.682 289.395L264.523 289.395C268.837 289.395 271.452 286.192 272.212 284.960C274.445 281.316 274.820 275.681 274.113 271.724"/><path fill-rule="nonzero" d="M357.716 280.473C356.995 281.461 355.853 282.055 354.630 282.076C352.603 282.109 350.932 280.493 350.899 278.465C350.898 278.433 350.898 278.401 350.898 278.369C350.898 276.408 352.334 274.663 354.510 274.663C355.770 274.669 356.955 275.262 357.716 276.266L357.716 280.473M357.783 283.993L360.000 283.993L360.000 272.749L357.783 272.749L357.783 273.776C356.804 272.938 355.554 272.488 354.266 272.509C353.300 272.495 352.349 272.744 351.513 273.228C348.676 274.960 347.780 278.664 349.512 281.502C350.006 282.311 350.684 282.992 351.491 283.489C352.353 283.973 353.325 284.228 354.314 284.230C355.587 284.250 356.822 283.798 357.783 282.963L357.783 283.993M342.893 268.755C342.881 269.561 343.524 270.225 344.331 270.237C344.346 270.237 344.361 270.237 344.376 270.237C345.194 270.251 345.869 269.599 345.883 268.780C345.884 268.772 345.884 268.763 345.884 268.755C345.885 267.924 345.213 267.248 344.382 267.247L344.376 267.247C343.557 267.246 342.893 267.910 342.893 268.729C342.893 268.738 342.893 268.746 342.893 268.755M340.495 272.588C340.203 272.541 339.907 272.517 339.611 272.515C337.960 272.515 336.788 273.282 336.237 274.045L336.237 272.756L334.019 272.756L334.019 283.993L336.294 283.993L336.294 276.551C336.928 275.474 338.160 274.650 339.332 274.650C339.630 274.640 339.927 274.672 340.216 274.745L340.495 272.588M327.687 280.473C326.972 281.464 325.835 282.063 324.614 282.092C322.586 282.125 320.915 280.509 320.882 278.481C320.882 278.449 320.881 278.417 320.882 278.385C320.882 276.424 322.317 274.679 324.493 274.679C325.746 274.686 326.924 275.272 327.687 276.266L327.687 280.473M327.756 283.989L329.974 283.989L329.974 272.749L327.756 272.749L327.756 273.776C326.779 272.938 325.528 272.487 324.240 272.509C323.275 272.495 322.325 272.744 321.490 273.228C318.653 274.960 317.757 278.664 319.489 281.502C319.983 282.311 320.661 282.992 321.468 283.489C322.330 283.974 323.302 284.229 324.291 284.230C325.562 284.249 326.797 283.798 327.756 282.963L327.756 283.989M317.280 266.936C316.842 266.823 316.392 266.766 315.940 266.768C314.479 266.740 313.099 267.439 312.259 268.634C311.755 269.353 311.539 270.285 311.539 271.802L311.539 272.753L308.910 272.753L308.910 274.783L311.539 274.783L311.539 283.993L313.814 283.993L313.814 274.780L317.280 274.780L317.280 272.749L313.827 272.749L313.827 271.720C313.827 270.690 313.944 270.117 314.254 269.711C314.682 269.204 315.314 268.914 315.978 268.922C316.259 268.922 316.540 268.954 316.814 269.017L317.280 266.936M301.915 274.489C303.343 274.533 304.561 275.535 304.880 276.928L298.757 276.928C299.133 275.488 300.436 274.485 301.925 274.489M307.234 278.841C307.250 278.683 307.258 278.523 307.256 278.363C307.256 275.037 304.985 272.502 301.852 272.502C298.719 272.502 296.374 274.989 296.374 278.363C296.286 281.511 298.767 284.135 301.915 284.223C302.006 284.225 302.097 284.226 302.187 284.224C304.481 284.224 306.084 283.194 306.924 282.117L305.438 280.707C304.657 281.690 303.465 282.255 302.210 282.238C300.290 282.248 298.695 280.758 298.576 278.841L307.234 278.841M283.290 281.423C284.718 283.198 286.874 284.228 289.151 284.224C292.069 284.224 294.340 282.323 294.340 279.367C294.340 277.467 293.289 276.282 292.164 275.540C290.013 274.105 286.462 273.640 286.462 271.523C286.462 270.063 287.849 269.274 289.234 269.274C290.335 269.287 291.396 269.694 292.224 270.421L293.637 268.675C292.386 267.597 290.790 267.003 289.139 267.003C286.221 267.003 284.070 269.011 284.070 271.438C284.070 273.183 285.001 274.333 286.199 275.122C288.416 276.580 291.961 276.868 291.961 279.428C291.961 280.932 290.599 281.937 289.044 281.937C287.320 281.937 285.936 280.986 284.954 279.786L283.290 281.423"/><rect x="343.245" y="272.750" width="2.271" height="11.243"/></svg>
+<h1><q lang="en" dir="ltr">“A world where Torah is alive and resonant”</q><span>״עולם שבו התורה חיה ומהדהדת״</span></h1>
+<p>קהילה רחבה ומגוונת, שלא רק קוראת את הטקסטים אלא לוקחת חלק בשיחה שלהם.</p></div>
+<figure><img src="sefaria-link-explorer.png" width="1780" height="672" alt="תרשים של ספריא: קווים צבעוניים מחברים בין ספרי התנ״ך למעלה לבין מסכתות התלמוד למטה">
+<figcaption><strong>התנ״ך והתלמוד מדברים זה עם זה:</strong> יותר מ־30,000 קשרים, בתרשים של ספריא. <a href="https://www.sefaria.org.il/explore" target="_blank" rel="noopener">לתרשים החי</a></figcaption></figure>
+<p class="src">החזון: <a href="https://www.sefaria.org/static/files/Sefaria_Strategic_Plan.pdf" target="_blank" rel="noopener">התוכנית האסטרטגית של ספריא 2023–2027</a>, עמ׳ 7. התרגום והתמצות שלנו. הלוגו והתרשים של ספריא.</p>
+</section>
+
+<section class="win" id="w-gem" role="tabpanel" aria-labelledby="t-gem" hidden>
+<div class="vtop gem"><svg viewBox="0 0 120 92" width="118" height="90" fill="none" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path stroke="#fff" d="M28 4h64l24 28-56 56L4 32z"/><path stroke="#ccb479" d="M4 32h112"/><path stroke="#7fb5d5" d="M28 4l12 28L60 4l20 28L92 4"/><path stroke="#e59a86" d="M40 32l20 56 20-56"/></svg>
+<h1><q lang="en" dir="ltr">“the crown jewel of our collection”</q><span>״היהלום שבכתר של האוסף שלנו״</span></h1>
+<p>כך כותבת ספריא על תלמוד ויליאם דוידסון, המהדורה הדיגיטלית שלה לתלמוד הבבלי.</p></div>
+<div class="in hard"><h2>אבל יהלום הוא גם האבן הקשה ביותר לפיצוח</h2>
+<div class="two"><div><h3>התלמוד תמיד היה קשה</h3><ul>
+<li><b>השפה:</b> עברית וארמית מעורבות, במשפטים קצרים מאוד.</li>
+<li><b>הדיון:</b> שאלה, ראיה ודחיה באות ברצף, בלי סימון.</li>
+<li><b>הידע:</b> הגמרא מניחה שהלומד כבר מכיר את המושגים.</li></ul></div>
+<div class="now"><h3>ובדור שלנו עוד יותר</h3><ul>
+<li><b>לומדים לבד:</b> מול מסך, הרבה פעמים בלי רב ובלי חברותא.</li>
+<li><b>קוראים אחרת:</b> רגילים לטקסט קצר, עם כותרות וסיכום.</li>
+<li><b>העולם התרחק:</b> תרומה, טומאה וקורבן אינם חלק מהחיים.</li></ul></div></div>
+<p class="bridge">הטקסט כבר פתוח לכולם. עכשיו אפשר לפתוח גם את הדרך אליו.</p>
+<p class="src">הציטוט: <a href="https://www.sefaria.org/static/files/Sefaria_Strategic_Plan.pdf#page=30" target="_blank" rel="noopener">התוכנית האסטרטגית של ספריא 2023–2027</a>, עמ׳ 30. התרגום והדברים על הקושי שלנו.</p></div>
+</section>
+
+<section class="win" id="w-today" role="tabpanel" aria-labelledby="t-today" hidden><div class="in" style="max-width:1320px;padding-block:18px 24px">
+<div class="head"><div><h1>הסוגיה בספריא: מה יש ומה חסר</h1><p class="lead" style="margin-bottom:14px">כדי להצטרף לשיחה של התלמוד צריך קודם לזהות אותה. חולין ק״ז ב, שורה י: איפה מתחילה כאן סוגיה?</p></div>
+<div class="sw" data-sw="today"><button aria-pressed="true">מה יש</button><button class="add" aria-pressed="false">מה חסר</button></div></div>
+<div class="today" id="today">
+<div class="daf" tabindex="0" aria-label="דף הגמרא"><h2>חולין ק״ז ב</h2><p class="txt"><span class=""><i>ד</i>אִיבַּעְיָא לְהוּ: אוֹכֵל מֵחֲמַת מַאֲכִיל, צָרִיךְ נְטִילַת יָדַיִם אוֹ לָא? תָּא שְׁמַע, דְּרַב הוּנָא בַּר סְחוֹרָה הֲוָה קָאֵי קַמֵּיהּ דְּרַב הַמְנוּנָא, בְּלַם לֵיהּ אוּמְצָא וְאָכֵיל. אֲמַר לֵיהּ: אִי לָאו דְּרַב הַמְנוּנָא אַתְּ, לָא סָפֵינָא לָךְ.</span> <span class=""><i>ה</i>מַאי טַעְמָא, לָאו מִשּׁוּם דִּזְהִיר וְלָא נָגַע? לָא, דִּזְרִיז קָדֵים וּמָשֵׁי יְדֵיהּ מֵעִיקָּרָא.</span> <span class=""><i>ו</i>תָּא שְׁמַע, דְּאָמַר רַבִּי זֵירָא אָמַר רַב: לֹא יִתֵּן אָדָם פְּרוּסָה לְתוֹךְ פִּיו שֶׁל שַׁמָּשׁ, אֶלָּא אִם כֵּן יוֹדֵעַ בּוֹ שֶׁנָּטַל יָדָיו. וְהַשַּׁמָּשׁ מְבָרֵךְ עַל כׇּל כּוֹס וָכוֹס, וְאֵינוֹ מְבָרֵךְ עַל כׇּל פְּרוּסָה וּפְרוּסָה. וְרַבִּי יוֹחָנָן אָמַר: מְבָרֵךְ עַל כׇּל פְּרוּסָה וּפְרוּסָה.</span> <span class=""><i>ז</i>אָמַר רַב פָּפָּא: בִּשְׁלָמָא דְּרַב וְרַבִּי יוֹחָנָן לָא קַשְׁיָא, הָא דְּאִיכָּא אָדָם חָשׁוּב, הָא דְּלֵיכָּא אָדָם חָשׁוּב.</span> <span class=""><i>ח</i>מִכׇּל מָקוֹם, הָא קָאָמַר: אֶלָּא אִם כֵּן יוֹדֵעַ שֶׁנָּטַל יָדָיו! שָׁאנֵי שַׁמָּשׁ, דִּטְרִיד.</span> <span class=""><i>ט</i>תָּנוּ רַבָּנַן: לֹא יִתֵּן אָדָם פְּרוּסָה לַשַּׁמָּשׁ, בֵּין שֶׁהַכּוֹס בְּיָדוֹ בֵּין שֶׁהַכּוֹס בְּיָדוֹ שֶׁל בַּעַל הַבַּיִת, שֶׁמָּא יֶאֱרַע דְּבַר קַלְקָלָה בַּסְּעוּדָה. וְהַשַּׁמָּשׁ שֶׁלֹּא נָטַל יָדָיו – אָסוּר לִיתֵּן פְּרוּסָה לְתוֹךְ פִּיו.</span> <span class="sel ours"><i>י</i>אִיבַּעְיָא לְהוּ: מַאֲכִיל, צָרִיךְ נְטִילַת יָדַיִם, אוֹ אֵינוֹ צָרִיךְ?</span> <span class="ours"><i>יא</i>תָּא שְׁמַע, דְּתָנֵי דְּבֵי מְנַשֶּׁה: רַבָּן שִׁמְעוֹן בֶּן גַּמְלִיאֵל אוֹמֵר: אִשָּׁה מְדִיחָה אֶת יָדָהּ אַחַת בַּמַּיִם, וְנוֹתֶנֶת פַּת לִבְנָהּ קָטָן. אָמְרוּ עָלָיו עַל שַׁמַּאי הַזָּקֵן שֶׁלֹּא רָצָה לְהַאֲכִיל בְּיָדוֹ אַחַת, וְגָזְרוּ עָלָיו שֶׁיַּאֲכִיל בִּשְׁתֵּי יָדָיו.</span> <span class="ours"><i>יב</i>אָמַר אַבָּיֵי: הָתָם מִשּׁוּם שִׁיבְתָּא.</span> <span class="ours"><i>יג</i>תָּא שְׁמַע, דַּאֲבוּהּ דִּשְׁמוּאֵל אַשְׁכְּחֵיהּ לִשְׁמוּאֵל דְּקָא בָכֵי. אֲמַר לֵיהּ: אַמַּאי קָא בָכֵית? דְּמַחְיַין רַבַּאי. אַמַּאי? דְּאָמַר לִי: קָא סָפֵית לִבְרַאי וְלָא מְשֵׁית יְדָיךְ. וְאַמַּאי לָא מְשֵׁית? אֲמַר לֵיהּ: הוּא אָכֵיל וַאֲנָא מָשֵׁינָא?!</span> <span class="ours"><i>יד</i>אֲמַר לֵיהּ: לָא מִיסָּתְיֵיהּ דְּלָא גְּמִיר, מִימְחָא נָמֵי מָחֵי! וְהִלְכְתָא: אוֹכֵל מֵחֲמַת מַאֲכִיל – צָרִיךְ נְטִילַת יָדַיִם, מַאֲכִיל – אֵינוֹ צָרִיךְ נְטִילַת יָדַיִם.</span> <span class=""><i>טו</i><strong><big>מַתְנִי׳</big></strong> צוֹרֵר אָדָם בָּשָׂר וּגְבִינָה בְּמִטְפַּחַת אַחַת, וּבִלְבַד שֶׁלֹּא יְהוּ נוֹגְעִין זֶה בָּזֶה. רַבָּן שִׁמְעוֹן בֶּן גַּמְלִיאֵל אוֹמֵר: שְׁנֵי אַכְסְנָאִין אוֹכְלִין עַל שֻׁלְחָן אֶחָד, זֶה בָּשָׂר וְזֶה גְּבִינָה, וְאֵין חוֹשְׁשִׁין.</span> <span class=""><i>טז</i><strong><big>גְּמָ׳</big></strong> וְכִי נוֹגֵעַ זֶה בָּזֶה, מַאי הָוֵי? צוֹנֵן בְּצוֹנֵן הוּא! אָמַר אַבָּיֵי: נְהִי דִּקְלִיפָה לָא בָּעֵי, הַדָּחָה מִי לָא בָּעֵי?</span> <span class=""><i>יז</i>רַבָּן שִׁמְעוֹן בֶּן גַּמְלִיאֵל אוֹמֵר: שְׁנֵי אַכְסְנָאִין אוֹכְלִין עַל שׁוּלְחָן וְכוּ׳. אָמַר רַב חָנָן בַּר אַמֵּי אָמַר שְׁמוּאֵל: לֹא שָׁנוּ אֶלָּא שֶׁאֵין מַכִּירִין זֶה אֶת זֶה, אֲבָל מַכִּירִין זֶה אֶת זֶה – אָסוּר.</span> <span class=""><i>יח</i>תַּנְיָא נָמֵי הָכִי: רַבָּן שִׁמְעוֹן בֶּן גַּמְלִיאֵל אוֹמֵר: שְׁנֵי אַכְסְנָאִים שֶׁנִּתְאָרְחוּ לְפוּנְדָּק אֶחָד, זֶה בָּא מִן הַצָּפוֹן וְזֶה בָּא מִן הַדָּרוֹם, זֶה בָּא בַּחֲתִיכָתוֹ וְזֶה בָּא בִּגְבִינָתוֹ, אוֹכְלִין עַל שֻׁלְחָן אֶחָד, זֶה בָּשָׂר וְזֶה גְּבִינָה, וְאֵין חוֹשְׁשִׁין.</span></p></div>
+<div class="tools" tabindex="0" aria-label="קישורים וכלים"><h2>קישורים וכלים</h2><ul><li>אודות הטקסט</li><li>תוכן העניינים</li><li>חיפוש בטקסט</li><li>תרגומים (3)</li><li class="g">מקורות לעיון</li><li>הקדמה למסכת חולין</li><li>מפרשים (2)</li><li class="g">עזרים</li><li>דפי מקורות (1)</li><li>דפי אינטרנט</li><li>כתבי יד (3)</li><li class="g">כלים</li><li>מילונים</li><li>טקסט להשוואה</li><li>הערות</li><li>שיתוף</li></ul></div>
+<div class="miss" tabindex="0" aria-label="מה יש ומה חסר">
+<div data-off><h2>מה כבר יש כאן</h2><p class="has">הרבה, וברמה גבוהה: נוסח מנוקד ומפוסק, ביאור הרב שטיינזלץ, תרגומים, מפרשים, כתבי יד, מילונים והקדמה למסכת.</p><p class="has">לשאלות יש גם את עוזר הספרייה.</p><p style="font-size:18px;font-weight:500;margin:18px 0 0">מה עדיין לא רואים במבט ראשון?</p></div>
+<div data-on hidden><h2>מה חסר ללומד, ואיזה כלי עוזר</h2><ol><li><button aria-expanded="false"><b>1</b>איפה הסוגיה מתחילה ונגמרת?</button><div hidden><p>שורה י נראית כמו המשך של שורה ט, אבל כאן מתחילה סוגיה חדשה. היא נגמרת בשורה יד.</p><p class="t">הכלי: כותרת קצרה בתוך הטקסט</p></div></li><li><button aria-expanded="false"><b>2</b>מה שואלים כאן?</button><div hidden><p>הלומד צריך לפענח את הארמית לפני שהוא יודע מה השאלה.</p><p class="t">הכלי: שאלת הסוגיה במשפט אחד</p></div></li><li><button aria-expanded="false"><b>3</b>מה התפקיד של כל משפט?</button><div hidden><p>שאלה, ראיה, דחיה, ראיה ומסקנה באות ברצף אחד, בלי סימון.</p><p class="t">הכלי: חמישה שלבים עם ביאור, מסומנים על הגמרא</p></div></li><li><button aria-expanded="false"><b>4</b>מה צריך לדעת קודם?</button><div hidden><p>יש הקדמה למסכת כולה. לסוגיה הזו לא מצאנו רקע משלה.</p><p class="t">הכלי: מבוא שמתחיל מאפס, למי שרוצה</p></div></li><li><button aria-expanded="false"><b>5</b>איפה אני בפרק?</button><div hidden><p>תוכן העניינים מציג פרקים ודפים, ולא נושאים. לא רואים שזה חלק מדיון שלם בנטילת ידיים.</p><p class="t">הכלי: מיקום: נושא, וסוגיה 23 מתוך 65</p></div></li><li><button aria-expanded="false"><b>6</b>מה נשאר בידי בסוף?</button><div hidden><p>ביאור הרב שטיינזלץ מבאר גם את המסקנה. סיכום של המהלך כולו לא מצאנו כאן.</p><p class="t">הכלי: סיכום קצר, ההלכה ברמב״ם ושאלות חזרה</p></div></li></ol>
+<p class="key"><strong>הבסיס כבר קיים אצלכם.</strong> בנתונים הפתוחים של ספריא רשומים גבולות הסוגיה הזו בדיוק: ק״ז ב, י–יד. המסך פשוט לא מציג אותם.</p>
+<p style="margin:14px 0 0"><button class="btn full" data-go="sugya">כך זה נראה עם מפה</button></p></div>
+</div></div>
+<p class="src" style="margin-top:12px">שחזור של המסך בספריא כפי שנראה ב־23 בדצמבר 2026, כשעומדים על שורה י. נוסח: מהדורת ויליאם דוידסון (CC-BY-NC). <a href="https://www.sefaria.org.il/Chullin.107b.10?lang=he&amp;with=all" target="_blank" rel="noopener">לדף עצמו בספריא</a></p>
+</div></section>
+
+<section class="win" id="w-tractate" role="tabpanel" aria-labelledby="t-tractate" hidden><div class="in">
+<div class="head"><div><h1>מסכת חולין</h1><p class="lead">במה המסכת עוסקת, ואיפה נמצא כל נושא?</p></div>
+<div class="sw" data-sw="tractate"><button aria-pressed="true">היום</button><button class="add" aria-pressed="false">עם מפה</button></div></div>
+<div data-off class="old"><p class="lead">שחיטת חיות ועופות שלא לשם קורבן וענייני כשרות נוספים.</p><h2>הכל שוחטין</h2><div class="dapim"><span>ב.</span><span>ב:</span><span>ג.</span><span>ג:</span><span>ד.</span><span>ד:</span><span>ה.</span><span>ה:</span><span>ו.</span><span>ו:</span><span>ז.</span><span>ז:</span><span>ח.</span><span>ח:</span><span>ט.</span><span>ט:</span><span>י.</span><span>י:</span><span>יא.</span><span>יא:</span><span>יב.</span><span>יב:</span><span>יג.</span><span>יג:</span><span>יד.</span><span>יד:</span><span>טו.</span><span>טו:</span><span>טז.</span><span>טז:</span><span>יז.</span><span>יז:</span><span>יח.</span><span>יח:</span><span>יט.</span><span>יט:</span><span>כ.</span><span>כ:</span><span>כא.</span><span>כא:</span><span>כב.</span><span>כב:</span><span>כג.</span><span>כג:</span><span>כד.</span><span>כד:</span><span>כה.</span><span>כה:</span><span>כו.</span><span>כו:</span></div><h2>השוחט</h2><div class="dapim"><span>כז.</span><span>כז:</span><span>כח.</span><span>כח:</span><span>כט.</span><span>כט:</span><span>ל.</span><span>ל:</span><span>לא.</span><span>לא:</span><span>לב.</span><span>לב:</span><span>לג.</span><span>לג:</span><span>לד.</span><span>לד:</span><span>לה.</span><span>לה:</span><span>לו.</span><span>לו:</span><span>לז.</span><span>לז:</span><span>לח.</span><span>לח:</span><span>לט.</span><span>לט:</span><span>מ.</span><span>מ:</span><span>מא.</span><span>מא:</span><span>מב.</span></div><h2>אלו טרפות</h2><div class="dapim"><span>מב.</span><span>מב:</span><span>מג.</span><span>מג:</span><span>מד.</span><span>מד:</span><span>מה.</span><span>מה:</span><span>מו.</span><span>מו:</span><span>מז.</span><span>מז:</span><span>מח.</span><span>מח:</span><span>מט.</span><span>מט:</span><span>נ.</span><span>נ:</span><span>נא.</span><span>נא:</span><span>נב.</span><span>נב:</span><span>נג.</span><span>נג:</span><span>נד.</span><span>נד:</span><span>נה.</span><span>נה:</span><span>נו.</span><span>נו:</span><span>נז.</span><span>נז:</span><span>נח.</span><span>נח:</span><span>נט.</span><span>נט:</span><span>ס.</span><span>ס:</span><span>סא.</span><span>סא:</span><span>סב.</span><span>סב:</span><span>סג.</span><span>סג:</span><span>סד.</span><span>סד:</span><span>סה.</span><span>סה:</span><span>סו.</span><span>סו:</span><span>סז.</span><span>סז:</span></div><h2>בהמה המקשה</h2><div class="dapim"><span>סח.</span><span>סח:</span><span>סט.</span><span>סט:</span><span>ע.</span><span>ע:</span><span>עא.</span><span>עא:</span><span>עב.</span><span>עב:</span><span>עג.</span><span>עג:</span><span>עד.</span><span>עד:</span><span>עה.</span><span>עה:</span><span>עו.</span><span>עו:</span><span>עז.</span><span>עז:</span><span>עח.</span></div><h2>אותו ואת בנו</h2><div class="dapim"><span>עח.</span><span>עח:</span><span>עט.</span><span>עט:</span><span>פ.</span><span>פ:</span><span>פא.</span><span>פא:</span><span>פב.</span><span>פב:</span><span>פג.</span><span>פג:</span></div><h2>כסוי הדם</h2><div class="dapim"><span>פג:</span><span>פד.</span><span>פד:</span><span>פה.</span><span>פה:</span><span>פו.</span><span>פו:</span><span>פז.</span><span>פז:</span><span>פח.</span><span>פח:</span><span>פט.</span><span>פט:</span></div><h2>גיד הנשה</h2><div class="dapim"><span>פט:</span><span>צ.</span><span>צ:</span><span>צא.</span><span>צא:</span><span>צב.</span><span>צב:</span><span>צג.</span><span>צג:</span><span>צד.</span><span>צד:</span><span>צה.</span><span>צה:</span><span>צו.</span><span>צו:</span><span>צז.</span><span>צז:</span><span>צח.</span><span>צח:</span><span>צט.</span><span>צט:</span><span>ק.</span><span>ק:</span><span>קא.</span><span>קא:</span><span>קב.</span><span>קב:</span><span>קג.</span><span>קג:</span></div><h2>כל הבשר</h2><div class="dapim"><span>קג:</span><span>קד.</span><span>קד:</span><span>קה.</span><span>קה:</span><span>קו.</span><span>קו:</span><span>קז.</span><span>קז:</span><span>קח.</span><span>קח:</span><span>קט.</span><span>קט:</span><span>קי.</span><span>קי:</span><span>קיא.</span><span>קיא:</span><span>קיב.</span><span>קיב:</span><span>קיג.</span><span>קיג:</span><span>קיד.</span><span>קיד:</span><span>קטו.</span><span>קטו:</span><span>קטז.</span><span>קטז:</span><span>קיז.</span><span>קיז:</span></div><h2>העור והרוטב</h2><div class="dapim"><span>קיז:</span><span>קיח.</span><span>קיח:</span><span>קיט.</span><span>קיט:</span><span>קכ.</span><span>קכ:</span><span>קכא.</span><span>קכא:</span><span>קכב.</span><span>קכב:</span><span>קכג.</span><span>קכג:</span><span>קכד.</span><span>קכד:</span><span>קכה.</span><span>קכה:</span><span>קכו.</span><span>קכו:</span><span>קכז.</span><span>קכז:</span><span>קכח.</span><span>קכח:</span><span>קכט.</span><span>קכט:</span></div><h2>הזרוע והלחיים</h2><div class="dapim"><span>קל.</span><span>קל:</span><span>קלא.</span><span>קלא:</span><span>קלב.</span><span>קלב:</span><span>קלג.</span><span>קלג:</span><span>קלד.</span><span>קלד:</span></div><h2>ראשית הגז</h2><div class="dapim"><span>קלה.</span><span>קלה:</span><span>קלו.</span><span>קלו:</span><span>קלז.</span><span>קלז:</span><span>קלח.</span><span>קלח:</span></div><h2>שילוח הקן</h2><div class="dapim"><span>קלח:</span><span>קלט.</span><span>קלט:</span><span>קמ.</span><span>קמ:</span><span>קמא.</span><span>קמא:</span><span>קמב.</span></div></div>
+<div data-on hidden>
+<div class="head" style="align-items:center;margin-bottom:6px"><p class="facts" style="margin:0"><span><b>12</b> פרקים</span><span><b>713</b> סוגיות</span></p>
+<div class="acts"><button class="btn full" data-view="short">מבוא קצר: המסכת בעמוד אחד</button><button class="btn full" data-view="long">מבוא ארוך: מסע במסכת</button></div></div>
+<h2 class="group">הכנת הבהמה לאכילה</h2><div class="chap"><span>א</span><strong>הכל שוחטין</strong><span>מי רשאי לשחוט, באיזה סכין, ובאיזה מקום בצוואר</span><em>110 סוגיות</em><em>ב.–כו:</em></div><div class="chap"><span>ב</span><strong>השוחט</strong><span>שיעור השחיטה, פסולי שהייה, דריסה וחלדה, והכוונה</span><em>60 סוגיות</em><em>כז.–מב.</em></div><div class="chap"><span>ג</span><strong>אלו טרפות</strong><span>הפגיעות שעושות בהמה ועוף לטרפה, וסימני הטהרה</span><em>175 סוגיות</em><em>מב.–סז:</em></div><h2 class="group">טומאה וטהרה</h2><div class="chap"><span>ד</span><strong>בהמה המקשה</strong><span>מה שחיטת האם מתירה בעובר שבתוכה, וטומאת העובר והשליה</span><em>52 סוגיות</em><em>סח.–עח.</em></div><h2 class="group">איסורים בבשר שנשחט</h2><div class="chap"><span>ה</span><strong>אותו ואת בנו</strong><span>איסור שחיטת האם וצאצאה ביום אחד</span><em>23 סוגיות</em><em>עח.–פג:</em></div><div class="chap"><span>ו</span><strong>כסוי הדם</strong><span>באילו בעלי חיים נוהגת המצווה, מי מכסה ובמה</span><em>33 סוגיות</em><em>פג:–פט:</em></div><div class="chap"><span>ז</span><strong>גיד הנשה</strong><span>היכן נוהג האיסור, נתינת טעם ואבר מן החי</span><em>69 סוגיות</em><em>פט:–קג:</em></div><button class="chap" data-go="chapter" data-on><span>ח</span><strong>כל הבשר</strong><span>בשר בחלב: בישול, אכילה והעלאה על השולחן, ומכאן לנטילת ידיים</span><em>65 סוגיות</em><em>קג:–קיז:</em></button><h2 class="group">טומאה וטהרה</h2><div class="chap"><span>ט</span><strong>העור והרוטב</strong><span>מה מצטרף לבשר לשיעור הטומאה</span><em>59 סוגיות</em><em>קיז:–קכט:</em></div><h2 class="group">חלקים הניתנים לכהנים</h2><div class="chap"><span>י</span><strong>הזרוע והלחיים</strong><span>באיזו בהמה נוהגות המתנות לכהן, מי נותן ומי מקבל</span><em>27 סוגיות</em><em>קל.–קלד:</em></div><div class="chap"><span>יא</span><strong>ראשית הגז</strong><span>מי נותן לכהן מגז הצאן, וכמה</span><em>15 סוגיות</em><em>קלה.–קלח:</em></div><h2 class="group">מצווה נוספת</h2><div class="chap"><span>יב</span><strong>שילוח הקן</strong><span>באילו עופות ובאיזה קן נוהגת המצווה, וכיצד משלחים</span><em>25 סוגיות</em><em>קלח:–קמב.</em></div></div>
+</div></section>
+
+<section class="win" id="w-chapter" role="tabpanel" aria-labelledby="t-chapter" hidden><div class="in">
+<div class="head"><div><h1>פרק כל הבשר</h1><p class="lead">חולין, פרק ח. מה יש בתוך הפרק?</p></div>
+<div class="sw" data-sw="chapter"><button aria-pressed="true">היום</button><button class="add" aria-pressed="false">עם מפה</button></div></div>
+<div data-off class="old"><div class="dapim"><span>קג:</span><span>קד.</span><span>קד:</span><span>קה.</span><span>קה:</span><span>קו.</span><span>קו:</span><span>קז.</span><span>קז:</span><span>קח.</span><span>קח:</span><span>קט.</span><span>קט:</span><span>קי.</span><span>קי:</span><span>קיא.</span><span>קיא:</span><span>קיב.</span><span>קיב:</span><span>קיג.</span><span>קיג:</span><span>קיד.</span><span>קיד:</span><span>קטו.</span><span>קטו:</span><span>קטז.</span><span>קטז:</span><span>קיז.</span><span>קיז:</span></div></div>
+<div data-on hidden><p class="facts"><span><b>9</b> נושאים</span><span><b>65</b> סוגיות</span></p><details><summary>בשר בחלב - היקף האיסור והפרדה<span>8 סוגיות</span></summary><ul class="sug"><li><i>1</i><span>איסור בישול והעלאת בשר בחלב - משנה</span></li><li><i>2</i><span>זיהוי תנא המשנה</span></li><li><i>3</i><span>האם מוכח מהמשנה שעוף אסור מהתורה</span></li><li><i>4</i><span>העלאת עוף עם גבינה על שולחן - משנה</span></li><li><i>5</i><span>תנא המשנה - ר&#x27; יוסי</span></li><li><i>6</i><span>אכילת עוף וגבינה באפיקורן</span></li><li><i>7</i><span>במה מקנחים את הפה</span></li><li><i>8</i><span>המתנה בין בשר לגבינה ולהיפך</span></li></ul></details><details open><summary>מים ראשונים ואחרונים<span>15 סוגיות</span></summary><ul class="sug"><li><i>9</i><span>חובת מים ראשונים ואחרונים</span></li><li><i>10</i><span>מדוע מים אחרונים חובה</span></li><li><i>11</i><span>הדרכות בריאות של אביי</span></li><li><i>12</i><span>חשיבות מים ראשונים ואחרונים</span></li><li><i>13</i><span>נטילה במים חמים</span></li><li><i>14</i><span>טעם נטילת ידים לחולין</span></li><li><i>15</i><span>נטילת ידים לפירות</span></li><li><i>16</i><span>היקף נטילת הידיים</span></li><li><i>17</i><span>תנאי על נטילת ידיים</span></li><li><i>18</i><span>כוח גברא בנטילת ידיים</span></li><li><i>19</i><span>כלי שלם בנטילת ידיים</span></li><li><i>20</i><span>נטילה במגופת חבית</span></li><li><i>21</i><span>אכילת לחם במפה</span></li><li><i>22</i><span>נטילה למי שמאכילים אותו</span></li><li><i>23</i><button data-go="sugya">מאכיל אחרים האם צריך ליטול</button></li></ul></details><details><summary>הנחת בשר וגבינה בסמיכות<span>3 סוגיות</span></summary><ul class="sug"><li><i>24</i><span>הנחת בשר וגבינה בסמיכות - משנה</span></li><li><i>25</i><span>הדחת בשר וגבינה שנגעו</span></li><li><i>26</i><span>אכילת בשר וגבינה באכסנאים</span></li></ul></details><details><summary>בשר שהתבשל עם חלב<span>6 סוגיות</span></summary><ul class="sug"><li><i>27</i><span>טיפת חלב שנפלה לחתיכה - משנה </span></li><li><i>28</i><span>האם טעם כעיקר דאורייתא</span></li><li><i>29</i><span>דין חתיכה נעשית נבלה</span></li><li><i>30</i><span>חצי זית בשר וחצי זית חלב שבישלם</span></li><li><i>31</i><span>האם אפשר לסחוט איסור מחתיכה</span></li><li><i>32</i><span>ניעור וכיסוי חתיכה שנאסרה</span></li></ul></details><details><summary>אכילת כחל, לב וכבד<span>7 סוגיות</span></summary><ul class="sug"><li><i>33</i><span>הכשרת כחל ולב - משנה </span></li><li><i>34</i><span>האם כחל מותר באכילה</span></li><li><i>35</i><span>סדר הכשרת הכחל</span></li><li><i>36</i><span>דיונים על היתר הכחל</span></li><li><i>37</i><span>מנהג סורא ופומבדיתא בכחל</span></li><li><i>38</i><span>בישול כבד בקדרה</span></li><li><i>39</i><span>צליית כבד וכחל עם בשר</span></li></ul></details><details><summary>בליעה ופליטה בבשר - דם וטעם<span>8 סוגיות</span></summary><ul class="sug"><li><i>40</i><span>שימוש בסכין ששחט בה</span></li><li><i>41</i><span>שימוש בקערה שמלח בה בשר</span></li><li><i>42</i><span>אכילת דגים בכותח</span></li><li><i>43</i><span>הנחת כד מלח או חומץ ליד כותח</span></li><li><i>44</i><span>דין ככר שחתך עליה בשר</span></li><li><i>45</i><span>הנחת כלי תחת בשר בהכשרה</span></li><li><i>46</i><span>דגים ועופות שמלחן זה עם זה</span></li><li><i>47</i><span>סדר מליחת הבשר</span></li></ul></details><details><summary>בשר בחלב - הבשר והחלב שנאסרו<span>12 סוגיות</span></summary><ul class="sug"><li><i>48</i><span>מעלה עוף עם גבינה על השולחן</span></li><li><i>49</i><span>תוקף איסור עוף בחלב</span></li><li><i>50</i><span>איסור בשר בחלב - הבשר והחלב שנאסרו - משנה </span></li><li><i>51</i><span>מניין שכל הבהמות כלולות באיסור</span></li><li><i>52</i><span>דרשת הפסוק &quot;לא תבשל גדי בחלב אמו&quot;</span></li><li><i>53</i><span>המבשל חֵלֶב בְּחָלָב</span></li><li><i>54</i><span>המבשל במי חלב</span></li><li><i>55</i><span>מניין שחלב כל הבהמות כלול באיסור</span></li><li><i>56</i><span>מקור לאיסור אכילת בשר בחלב + משמעות &quot;לא תאכל כל תועבה&quot;</span></li><li><i>57</i><span>מקור לאיסור אכילת בשר בחלב (ב)</span></li><li><i>58</i><span>דעת ר&#x27; עקיבא באיסור בשר בחלב</span></li><li><i>59</i><span>בין ריה&quot;ג לר&#x27; עקיבא באיסור בשר בחלב</span></li></ul></details><details><summary>קיבת בהמה והפורש ממנה<span>3 סוגיות</span></summary><ul class="sug"><li><i>60</i><span>שימוש בקיבת בהמה - משנה </span></li><li><i>61</i><span>האם קיבת גוי מותרת</span></li><li><i>62</i><span>כשרה שינקה מטרפה ולהיפך</span></li></ul></details><details><summary>בין איסור חֵלֶב לדם<span>3 סוגיות</span></summary><ul class="sug"><li><i>63</i><span>השוואת איסור חֵלֶב ודם - משנה </span></li><li><i>64</i><span>מעילה בחֵלֶב קדשים קלים - מקור </span></li><li><i>65</i><span>מניין שאין מעילה בדם</span></li></ul></details>
+<p class="src"><a href="site/index.html?assistantView=view-chapter&amp;chapter=hulin_kol_habasar" target="_blank" rel="noopener">לפרק המלא באתר ״הנותן בים דרך״</a></p></div>
+</div></section>
+
+<section class="win" id="w-sugya" role="tabpanel" aria-labelledby="t-sugya" hidden>
+<div class="strip"><div class="sw" id="modes" role="group" aria-label="דרך הלימוד"><button class="add" data-mode="map" aria-pressed="true">מפה</button><button class="add" data-mode="daf" aria-pressed="false">צורת הדף</button><button class="add" data-mode="chat" aria-pressed="false">חברותא</button></div><span id="hint"></span><div class="acts"><a class="btn" href="site/index.html?assistantView=view-chapter&amp;chapter=hulin_kol_habasar&amp;sugya=sugya-023&amp;assistantAction=identity" target="_blank" rel="noopener">תעודת הזהות באתר</a><a class="btn" href="site/index.html?assistantView=view-learn&amp;chapter=hulin_kol_habasar&amp;sugya=sugya-023" target="_blank" rel="noopener">הלימוד המלא באתר</a><a class="btn" href="site/index.html?assistantView=view-summary&amp;chapter=hulin_kol_habasar&amp;sugya=sugya-023" target="_blank" rel="noopener">הסיכום באתר</a></div></div>
+<iframe id="m-map" title="הסוגיה עם מפת הסוגיה" data-src="sugya-map/index.html"></iframe>
+<iframe id="m-daf" title="הסוגיה לצד צורת הדף" data-later="site/index.html?assistantView=view-learn&amp;chapter=hulin_kol_habasar&amp;sugya=sugya-023" hidden></iframe>
+<iframe id="m-chat" title="הסוגיה עם חלון החברותא" data-later="sugya-map/index.html#chat" hidden></iframe></section>
+
+<section class="win" id="w-gates" role="tabpanel" aria-labelledby="t-gates" hidden><div class="in" style="max-width:940px">
+<h1>שערים ללימוד הגמרא</h1><p class="lead">למי שעוד לא פתח גמרא, או שפתח והלך לאיבוד. בוחרים שאלה ונכנסים.</p>
+<button class="btn full" data-view="gates">למבוא השערים</button>
+<ul class="q">
+<li><button data-view="sages">מי היו החכמים שמדברים בגמרא?<span>להכיר</span></button></li>
+<li><button data-view="realia">איך נראו החיים בימי חז״ל?<span>להכיר</span></button></li>
+<li><button data-view="daf">איך קוראים דף גמרא?<span class="st">מתחילים כאן</span></button></li>
+<li><button data-view="mach">למה כולם מתווכחים כל הזמן?<span>להבין</span></button></li>
+<li><button data-view="agg">מה עושים עם סיפור מופלא באמצע הדף?<span>להבין</span></button></li>
+<li><button data-view="logic">למה גמרא קשה, ומה עוזר?<span>ללמוד</span></button></li>
+<li><button data-view="taste">מאיפה מתחילים?<span>ללמוד</span></button></li>
+</ul></div></section>
+
+<section class="win" id="w-next" role="tabpanel" aria-labelledby="t-next" hidden><div class="in" style="max-width:1000px">
+<h1>נתחיל בפרק אחד</h1><p class="lead">ניסוי קטן שאפשר למדוד, לפני שמחליטים על משהו גדול.</p>
+<dl class="plan">
+<div><dt>מה בודקים</dt><dd>פרק ״כל הבשר״ בחולין: 9 נושאים, 65 סוגיות.</dd></div>
+<div><dt>מה אנחנו מביאים</dt><dd>חלוקה לסוגיות ולשלבים, כותרות, מבוא קצר וארוך, ושערים ללומד החדש.<small>החלוקה של הפרק מוכנה. ביאור לכל שלב מוכן כרגע בסוגיה שראינו, ונשלים אותו לסוגיות שייבחרו לניסוי.</small></dd></div>
+<div><dt>מה נדרש מספריא</dt><dd>איש קשר, והחלטה איפה השכבה תוצג: בתוך ספריא, או אצלנו עם קישור מהדף.</dd></div>
+<div><dt>איך נדע שזה עזר</dt><dd>האם יותר לומדים מגיעים לסוף הסוגיה, והאם הם יודעים לומר מה הייתה השאלה ומה המסקנה.</dd></div>
+</dl>
+<p class="final">מה הייתם צריכים לראות כדי לנסות את זה?</p>
+<details class="link"><summary>איך זה מתחבר לתוכנית של ספריא</summary><table><thead><tr><th>מה כתוב בתוכנית של ספריא</th><th>מה זה יכול להיות בתלמוד</th><th></th></tr></thead><tbody>
+<tr><td>כל מעבר לאמצעי חדש הוליד עזרי התמצאות חדשים<small>עמ׳ 16</small></td><td>מפה של המסכת ושל הפרק, ולא רק רשימת דפים</td><td><button class="btn" data-go="tractate">להדמיה</button></td></tr>
+<tr><td>שכבות מידע שפותחות דרכי לימוד חדשות<small>עמ׳ 31</small></td><td>שלבי הסוגיה מסומנים על הגמרא עצמה</td><td><button class="btn" data-go="sugya">להדמיה</button></td></tr>
+<tr><td>לגשר בין אוסף עצום ובין מי שאין לו רקע<small>עמ׳ 18</small></td><td>שערים: שאלות פשוטות שמכניסות ללימוד הגמרא</td><td><button class="btn" data-go="gates">להדמיה</button></td></tr>
+<tr><td>מדריכים, הקדמות וספרי עזר לצד המקורות<small>עמ׳ 29</small></td><td>מבוא קצר ומבוא ארוך לכל מסכת</td><td><button class="btn" data-view="long">להדמיה</button></td></tr>
+<tr><td>תלמוד ויליאם דוידסון הוא יהלום הכתר של האוסף<small>עמ׳ 30</small></td><td>לעזור ללומד לראות מה קורה בתוך הסוגיה</td><td><button class="btn" data-go="today">המצב היום</button></td></tr>
+</tbody></table></details>
+</div></section>
+</main>
+<dialog id="viewer" aria-labelledby="vt"><div class="vh"><strong id="vt"></strong><a class="btn" id="vo" target="_blank" rel="noopener">פתיחה בחלון מלא</a><button class="btn full" id="vc">סגירה</button></div><iframe id="vf" title="תצוגת הדף"></iframe></dialog>
+<script>
+const VIEWS={
+ short:["מבוא קצר למסכת חולין","chullin-summary/index.html"],
+ long:["מבוא ארוך: מסע במסכת חולין","chullin-intro/index.html"],
+ gates:["שערים ללימוד הגמרא","https://effy-hii.github.io/hanotengates/?assistantView=view-beginner#open"],
+ sages:["מי היו החכמים?","https://effy-hii.github.io/hanotengates/?assistantView=view-sages#open"],
+ realia:["איך נראו החיים בימי חז״ל?","https://effy-hii.github.io/hanotengates/?assistantView=view-realia#open"],
+ logic:["למה גמרא קשה, ומה עוזר?","https://effy-hii.github.io/hanotengates/?assistantView=view-logic#open"],
+ daf:["איך קוראים דף גמרא?","https://effy-hii.github.io/hanotengates/daf-form/index.html"],
+ mach:["למה כולם מתווכחים כל הזמן?","https://effy-hii.github.io/hanotengates/machloket-culture/index.html"],
+ agg:["מה עושים עם סיפור מופלא?","https://effy-hii.github.io/hanotengates/aggadah-guide/index.html"],
+ taste:["מאיפה מתחילים?","https://effy-hii.github.io/hanotengates/talmud-tastes/index.html"]};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],tabs=$$("[role=tab]");
+function go(k,focus){
+ if(!$("#w-"+k))k="vision";
+ tabs.forEach(t=>{const on=t.id==="t-"+k;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;$("#"+t.getAttribute("aria-controls")).hidden=!on;if(on){t.scrollIntoView({block:"nearest",inline:"nearest"});if(focus)t.focus()}});
+ const f=$("#w-"+k+" iframe[data-src]");if(f){f.src=f.dataset.src;f.removeAttribute("data-src")}
+ if(k==="today"){marks();const d=$(".daf"),s=$(".sel");d.scrollTop+=s.getBoundingClientRect().top-d.getBoundingClientRect().top-150}
+ history.replaceState(null,"","#"+k);
+}
+// Two segments that start on the same line share one margin label.
+function marks(){let p=null;$$(".txt i").forEach(i=>{i.dataset.n??=i.textContent;i.textContent=i.dataset.n;i.hidden=false;if(p&&Math.abs(p.offsetTop-i.offsetTop)<8){p.textContent+=", "+i.dataset.n;i.hidden=true}else p=i})}
+const remark=()=>{if(!$("#w-today").hidden)marks()};
+addEventListener("resize",remark);document.fonts.ready.then(remark);
+tabs.forEach((t,i)=>{t.onclick=()=>go(t.id.slice(2));t.onkeydown=e=>{const d=e.key==="ArrowLeft"?1:e.key==="ArrowRight"?-1:0;if(d){e.preventDefault();go(tabs[(i+d+tabs.length)%tabs.length].id.slice(2),true)}}});
+$$("[data-go]").forEach(b=>b.onclick=()=>{const k=b.dataset.go;if(b.dataset.on!==undefined)sw(k,true);go(k,true)});
+function sw(k,on){const s=$(`[data-sw=${k}]`),w=$("#w-"+k);s.children[0].setAttribute("aria-pressed",!on);s.children[1].setAttribute("aria-pressed",on);
+ w.querySelectorAll("[data-off]").forEach(e=>e.hidden=on);w.querySelectorAll("[data-on]").forEach(e=>{if(e.tagName!=="BUTTON")e.hidden=!on});if(k==="today")$("#today").classList.toggle("show",on)}
+$$("[data-sw]").forEach(s=>[...s.children].forEach((b,i)=>b.onclick=()=>sw(s.dataset.sw,!!i)));
+$$(".miss li>button").forEach(b=>b.onclick=()=>{const o=b.getAttribute("aria-expanded")==="true";$$(".miss li>button").forEach(x=>{x.setAttribute("aria-expanded",false);x.nextElementSibling.hidden=true});if(!o){b.setAttribute("aria-expanded",true);b.nextElementSibling.hidden=false}});
+const HINT={map:"לחצו על ״מפת הסוגיה״ כדי להדליק ולכבות.",daf:"כל שלב מסומן גם על דף וילנא.",chat:"לומדים לצד הדף, ושואלים על השלב שבו נמצאים."};
+function mode(m){
+ $$("#modes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===m));
+ ["map","daf","chat"].forEach(k=>$("#m-"+k).hidden=k!==m);$("#hint").textContent=HINT[m];
+ const f=$("#m-"+m);if(f.dataset.later){f.src=f.dataset.later;f.removeAttribute("data-later")}
+}
+$$("#modes button").forEach(b=>b.onclick=()=>mode(b.dataset.mode));mode("map");
+const V=$("#viewer");
+$$("[data-view]").forEach(b=>b.onclick=()=>{const [t,u]=VIEWS[b.dataset.view];$("#vt").textContent=t;$("#vo").href=u;$("#vf").src=u;V.showModal()});
+$("#vc").onclick=()=>V.close();V.onclose=()=>{if(!V.open)$("#vf").src="about:blank"};
+go(location.hash.slice(1)||"vision");
+</script>
+</body></html>

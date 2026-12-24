@@ -1,0 +1,39 @@
+.location-screen{border-top:1px solid #dce5ee;scroll-margin-top:24px}
+.location-screen .section-heading h2{max-width:none}
+.location-shell{max-width:1400px;margin:0 auto}
+.location-step-heading{display:flex;align-items:center;gap:16px;margin-bottom:23px}
+.location-step-number{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:#e9bd91;color:var(--navy);font-size:20px;font-weight:900}
+.location-step-heading h3{margin:0;color:var(--navy);font-size:clamp(24px,2.25vw,32px);line-height:1.2}
+.location-step-heading p{margin:4px 0 0;color:var(--slate);font-size:16px}
+.orders-grid,.tractates-grid{display:grid;gap:13px;list-style:none;margin:0;padding:0}
+.orders-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.order-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:158px;padding:19px;border-radius:23px;background:var(--mist);color:var(--navy)}
+.order-card>span,.order-card button>span{color:#8297ac;font-size:14px;font-variant-numeric:tabular-nums}
+.order-card strong{font-size:clamp(20px,1.8vw,28px);line-height:1.2}
+.order-card--focus{padding:0;background:var(--navy);color:#fff;box-shadow:0 14px 30px #15375f35}
+.order-card--focus button{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;width:100%;height:100%;min-height:158px;padding:19px;border:0;border-radius:23px;background:none;color:inherit;text-align:right;font-family:inherit;cursor:pointer}
+.order-card--focus button>span{color:#e9bd91}
+.order-card--focus small{color:#dce7f2;font-size:13px}
+.order-card--focus button:hover,.order-card--focus button:focus-visible{background:#244f7c;outline:3px solid #e9bd91;outline-offset:3px}
+.order-card--focus::after{content:"";position:absolute;inset:-7px;border:2px solid #e9bd91;border-radius:29px;opacity:0;pointer-events:none}
+.location-screen.is-visible .order-card{animation:location-order-enter .55s ease both;animation-delay:calc(var(--order-index)*85ms)}
+.location-screen.is-visible .order-card--focus::after{animation:location-order-focus 1.1s ease-out 1s both}
+@keyframes location-order-enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes location-order-focus{0%{opacity:0;transform:scale(1.08)}45%{opacity:1;transform:scale(1)}100%{opacity:.75;transform:scale(1)}}
+.tractates-view[hidden]{display:none!important}
+.tractates-view{margin-top:40px;padding:30px;border-radius:30px;background:#f6f8fb;scroll-margin-top:28px}
+.tractates-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tractate-card{display:flex;flex-direction:column;gap:11px;min-height:108px;padding:19px;border:1px solid #e5ebf1;border-radius:19px;background:#fff;color:var(--navy)}
+.tractate-card span{color:#8297ac;font-size:14px;font-variant-numeric:tabular-nums}
+.tractate-card strong{font-size:clamp(19px,1.55vw,24px)}
+.tractate-card--focus{border-color:var(--navy);background:var(--navy);color:#fff;box-shadow:0 10px 24px #15375f35}
+.tractate-card--focus span,.tractate-card--focus small{color:#e9bd91}
+.tractate-card--focus small{font-size:13px}
+.tractates-view.is-open .tractate-card{animation:location-order-enter .45s ease both;animation-delay:calc(var(--tractate-index)*55ms)}
+.location-conclusion{margin:24px 0 0;color:var(--navy);font-size:19px;font-weight:700}
+.location-back{margin-top:16px;padding:10px 0;border:0;background:none;color:var(--navy);font:700 15px var(--font);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.location-back:hover,.location-back:focus-visible{color:var(--accent)}
+@media(max-width:1100px){.orders-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.orders-grid,.tractates-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.order-card,.order-card--focus button{min-height:130px}.tractates-view{padding:20px}}
+@media(max-width:500px){.order-card,.order-card--focus button{min-height:115px;padding:15px}.order-card strong{font-size:22px}.order-card--focus small{font-size:11px}.tractate-card{min-height:98px;padding:15px}.location-conclusion{font-size:16px;line-height:1.5}}
+@media(prefers-reduced-motion:reduce){.location-screen.is-visible .order-card,.location-screen.is-visible .order-card--focus::after,.tractates-view.is-open .tractate-card{animation:none}.order-card--focus::after{opacity:.75}}
