@@ -116,16 +116,13 @@ details p{margin:0 0 10px;font-size:15.5px}
 .chead .dots{justify-content:flex-start}.dots{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:15px}.dots span{margin-inline-start:6px}
 .chead .dots button{width:30px;height:30px;padding:0;border-radius:50%}.chead .dots button[aria-pressed=true]{background:#fff;color:var(--navy);font-weight:600}
 .log{overflow:auto;padding:16px 18px;display:flex;flex-direction:column;gap:10px;font-size:16.5px;line-height:1.55}
-.m{border-radius:14px;padding:10px 15px;max-width:88%}.m p{margin:0}.m p+p{margin-top:8px;font-weight:500}
-.m.it{background:#f1f3f6;align-self:flex-end;border-bottom-left-radius:3px}
-.m.me{background:var(--hi);align-self:flex-start;border-bottom-right-radius:3px}
-.m.wait{color:var(--mute)}
+.m p{margin:0}.m p+p{margin-top:8px;font-weight:500}
+.m.it{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.m.me{color:var(--map);font-weight:600;font-size:17.5px;margin-top:4px}
 .log .sep{align-self:center;font-size:14px;color:var(--mute)}
 .foot{border-top:1px solid var(--line);padding:12px 18px;background:var(--soft)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.chips button{background:#fff;border:1px solid var(--map);color:var(--map);border-radius:99px;padding:6px 14px;font-size:15px;text-align:start}.chips button:hover:not(:disabled){background:var(--map-soft)}.chips button:disabled{opacity:.55;cursor:default}
-.foot form{display:flex;gap:8px}.foot input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 14px;border:1px solid #a9adb3;border-radius:99px;background:#fff}
-.foot form button{background:var(--navy);color:#fff;border:0;border-radius:99px;padding:8px 18px;font-size:16px}
+.chips button{background:#fff;border:1px solid var(--map);color:var(--map);border-radius:99px;padding:6px 14px;font-size:15px;text-align:start}.chips button:hover{background:var(--map-soft)}
 .foot>small{display:block;margin-top:8px;font-size:13.5px;color:var(--mute)}
 .by{margin:16px 0 0;font-size:13.5px;color:var(--mute)}
 @media(max-width:900px){
@@ -186,7 +183,7 @@ details p{margin:0 0 10px;font-size:15.5px}
 <li><button class="step" type="button" aria-expanded="false" aria-controls="note3"><b>4</b>ראיה</button><div class="note" id="note3" hidden><p>ראיה לצד השני, שהמאכיל אינו צריך ליטול. אביו של שמואל מצא אותו בוכה, כי רבו הכה אותו על שהאכיל את בנו בלי ליטול ידיים. שמואל תמה: ״הוא אוכל, ואני אטול ידיים?!״ אביו הסכים איתו ואמר על הרב: לא די שאינו יודע את ההלכה, הוא גם מכה!</p><button class="next" type="button" data-next="4">לשלב הבא</button></div></li>
 <li><button class="step" type="button" aria-expanded="false" aria-controls="note4"><b>5</b>מסקנה</button><div class="note" id="note4" hidden><p>הגמרא פוסקת ומבחינה בין השניים. האוכל צריך נטילת ידיים גם כשאחר מאכיל אותו, אף שאינו נוגע באוכל. המאכיל אינו צריך נטילת ידיים, אף שהוא נוגע באוכל. כאן הנטילה תלויה באכילה, ולא בנגיעה.</p><button class="next" type="button" id="toEnd">לסיכום הסוגיה</button></div></li>
       </ol>
-      <button type="button" class="askc" id="openChat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg><span>לא ברור? שאלו את החברותא</span></button>
+      <button type="button" class="askc" id="openChat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg><span>לא ברור? שאלות שיעזרו</span></button>
       <details class="end" id="end"><summary>סיכום הסוגיה</summary>
         <p>הגמרא שואלת אם המאכיל אדם אחר חייב בנטילת ידיים.</p>
         <p>המקור על האישה הנותנת פת לבנה נדחה: הרחיצה שם נועדה למנוע סכנה, ולא לשם נטילת ידיים לסעודה. מן המעשה בשמואל עולה ההבחנה, וכך נפסק:</p>
@@ -201,13 +198,12 @@ details p{margin:0 0 10px;font-size:15.5px}
       <a class="gate" href="https://effy-hii.github.io/hanotengates/daf-form/index.html" target="_blank" rel="noopener">פעם ראשונה בגמרא?<span>איך קוראים דף גמרא</span></a>
       <p class="by">הצעת קריאה מאת ״הנותן בים דרך״</p>
     </section>
-    <section class="chatbox" id="chatbox" aria-label="חברותא">
-      <div class="chead"><div><h2>חברותא</h2><button type="button" id="closeChat">חזרה למפה</button></div>
+    <section class="chatbox" id="chatbox" aria-label="שאלות מנחות">
+      <div class="chead"><div><h2>שאלות מנחות</h2><button type="button" id="closeChat">חזרה למפה</button></div>
       <div class="dots" id="dots" role="group" aria-label="באיזה שלב אתם"></div></div>
-      <div class="log" id="log" tabindex="0" role="log" aria-label="השיחה"></div>
+      <div class="log" id="log" tabindex="0" role="log" aria-label="שאלות ותשובות"></div>
       <div class="foot"><div class="chips" id="chips"></div>
-      <form id="cform"><input id="cin" autocomplete="off" aria-label="שאלה לחברותא" placeholder="שאלו על השלב הזה…"><button>שליחה</button></form>
-      <small>הדמיה: התשובות נכתבו מראש, ואין כאן חיבור לבינה מלאכותית.</small></div>
+      <small>השאלות והתשובות נכתבו מראש.</small></div>
     </section>
   </aside>
 </div>
@@ -277,7 +273,7 @@ intro.querySelector("[data-start]").addEventListener("click",()=>{intro.close();
 const end=document.getElementById("end");
 document.getElementById("toEnd").addEventListener("click",()=>{end.open=true;select(-1);end.querySelector("summary").focus({preventScroll:true});end.scrollIntoView({block:"start",behavior:calm?"auto":"smooth"})});
 parts.forEach(p=>p.addEventListener("click",()=>{if(document.body.classList.contains("map-on"))select(+p.dataset.step)}));
-// Chavruta window: a mock-up with prepared answers, no network and no key.
+// Guiding questions: prepared questions and answers, no network and no key.
 const TALK=[
  [["לא הבנתי, מה בעצם שואלים?","יש כאן שני אנשים: אחד מחזיק את הלחם, והשני אוכל אותו. על האוכל הגמרא כבר דיברה קודם. עכשיו היא שואלת על מי שמחזיק.","לפני שנמשיך: מה הייתם אומרים אתם, ולמה?"],
   ["תנו לי דוגמה מהחיים","אבא מאכיל ילדה קטנה בחתיכת לחם, והוא עצמו לא אוכל כלום. האם הוא צריך ליטול ידיים לפני כן? זו השאלה של הגמרא.","מה שונה כאן מאדם שאוכל בעצמו?"]],
@@ -291,22 +287,21 @@ const TALK=[
   ["בחנו אותי","בשמחה. דן מכניס פרוסת לחם לפיו של יוסי. דן עצמו אינו אוכל, ויוסי אינו נוגע בלחם.","מי מהם צריך ליטול ידיים? ענו, ואז בדקו ב״סיכום הסוגיה״."]]
 ];
 const NAMES=["שאלה","ראיה","דחיה","ראיה","מסקנה"],$i=id=>document.getElementById(id),log=$i("log");
-let cstep=-1,timer=0;const asked=new Set();
+let cstep=-1;const asked=new Set();
 function say(cls,...ps){const d=document.createElement("div");d.className=cls;ps.forEach(x=>{const p=document.createElement("p");p.textContent=x;d.append(p)});log.append(d);log.scrollTop=log.scrollHeight;return d}
-function answer(q,...a){say("m me",q);const w=say("m it wait","החברותא חושבת…");chips(true);timer=setTimeout(()=>{w.remove();say("m it",...a);chips(false)},calm?0:900)}
-function chips(off){$i("chips").replaceChildren(...TALK[cstep].filter(t=>!asked.has(t[0])).map(t=>{const b=document.createElement("button");b.type="button";b.textContent=t[0];b.disabled=off;b.onclick=()=>{asked.add(t[0]);answer(...t);$i("cin").focus({preventScroll:true})};return b}))}
-function chatStep(n){if(n<0||n===cstep)return;clearTimeout(timer);log.querySelectorAll(".wait").forEach(x=>x.remove());cstep=n;
+function answer(q,...a){say("m me",q);say("m it",...a);chips()}
+function chips(){$i("chips").replaceChildren(...TALK[cstep].filter(t=>!asked.has(t[0])).map(t=>{const b=document.createElement("button");b.type="button";b.textContent=t[0];b.onclick=()=>{asked.add(t[0]);answer(...t);log.focus({preventScroll:true})};return b}))}
+function chatStep(n){if(n<0||n===cstep)return;cstep=n;
  [...$i("dots").querySelectorAll("button")].forEach((b,i)=>b.setAttribute("aria-pressed",i===n));$i("dots").querySelector("span").textContent=NAMES[n];
- say("sep","שלב "+(n+1)+": "+NAMES[n]);chips(false)}
+ say("sep","שלב "+(n+1)+": "+NAMES[n]);chips()}
 NAMES.forEach((x,i)=>{const b=document.createElement("button");b.type="button";b.textContent=i+1;b.setAttribute("aria-label","שלב "+(i+1)+": "+x);b.onclick=()=>select(i,true);$i("dots").append(b)});
 $i("dots").append(document.createElement("span"));
 function openChat(n){const cur=steps.findIndex(b=>b.getAttribute("aria-expanded")==="true");document.body.classList.add("chat-on");
- if(!log.children.length)say("m it","שלום! אני לומדת איתכם את הסוגיה, שלב אחרי שלב. אפשר לבקש הסבר, דוגמה או רמז.");
+ if(!log.children.length)say("m hint","בחרו שאלה על השלב שבו אתם נמצאים.");
  select(n??(cur<0?0:cur),true);if(narrow.matches)$i("chatbox").scrollIntoView({block:"start"})}
 function closeChat(){document.body.classList.remove("chat-on")}
 $i("openChat").addEventListener("click",()=>openChat());
 $i("closeChat").addEventListener("click",()=>{closeChat();$i("openChat").focus()});
-$i("cform").addEventListener("submit",e=>{e.preventDefault();const v=$i("cin").value.trim();if(!v||log.querySelector(".wait"))return;$i("cin").value="";answer(v,"זו הדמיה, ולכן אני עונה כאן רק על השאלות המוכנות שלמטה.")});
 if(location.hash==="#chat"){setMap(true);openChat(2);setTimeout(()=>{if(cstep===2)select(2,true)},700)}
 </script>
 </body>
