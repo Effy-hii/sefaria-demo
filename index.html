@@ -20,7 +20,8 @@ a{color:var(--map)}
 [hidden]{display:none!important}
 .bar{background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px 24px;padding:0 24px;flex-wrap:wrap}
 .bar strong{font-size:16px;font-weight:600}
-.tabs{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto}
+.tabs{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)}
+.tabs::-webkit-scrollbar{display:none}
 .tabs button{background:none;border:0;border-bottom:4px solid transparent;padding:13px 14px 9px;font-size:16px;white-space:nowrap;color:#dbe3ef}
 .tabs button:hover{color:#fff}
 .tabs button[aria-selected=true]{color:#fff;border-color:#f0b9a5;font-weight:600}
@@ -142,6 +143,12 @@ dialog::backdrop{background:rgba(15,28,50,.6)}
  .two{grid-template-columns:1fr;gap:24px}
  .logo{height:44px}.vtop p{font-size:16px}#w-vision figure{padding:16px 8px 0}
  .q button{font-size:18px;flex-wrap:wrap;gap:2px 16px}
+ #w-vision a{display:inline-block;padding:6px 0}
+}
+@media(max-width:600px){
+ .bar{padding:0 12px;gap:0 14px}.tabs button{padding:12px 11px 8px;font-size:15px}
+ .strip .acts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px}.strip .acts::-webkit-scrollbar{display:none}
+ .strip .acts .btn{flex:none;font-size:14px;padding:6px 12px;white-space:nowrap}
 }
 </style>
 </head>
@@ -271,13 +278,16 @@ const VIEWS={
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],tabs=$$("[role=tab]");
 function go(k,focus){
  if(!$("#w-"+k))k="vision";
- tabs.forEach(t=>{const on=t.id==="t-"+k;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;$("#"+t.getAttribute("aria-controls")).hidden=!on;if(on){t.scrollIntoView({block:"nearest",inline:"nearest"});if(focus)t.focus()}});
+ tabs.forEach(t=>{const on=t.id==="t-"+k;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;$("#"+t.getAttribute("aria-controls")).hidden=!on;if(on){t.scrollIntoView({block:"nearest",inline:"center"});if(focus)t.focus()}});
  const f=$("#w-"+k+" iframe[data-src]");if(f){f.src=f.dataset.src;f.removeAttribute("data-src")}
  if(k==="today"){marks();const d=$(".daf"),s=$(".sel");d.scrollTop+=s.getBoundingClientRect().top-d.getBoundingClientRect().top-150}
  history.replaceState(null,"","#"+k);
 }
 // Two segments that start on the same line share one margin label.
 function marks(){let p=null;$$(".txt i").forEach(i=>{i.dataset.n??=i.textContent;i.textContent=i.dataset.n;i.hidden=false;if(p&&Math.abs(p.offsetTop-i.offsetTop)<8){p.textContent+=", "+i.dataset.n;i.hidden=true}else p=i})}
+// Fade the tab bar's edge on the side where more tabs are hidden (RTL: scrollLeft runs from 0 to negative).
+const TB=$(".tabs"),fade=()=>{const m=TB.scrollWidth-TB.clientWidth,x=Math.abs(TB.scrollLeft);TB.style.setProperty("--fr",x>2?"40px":"0px");TB.style.setProperty("--fl",x<m-2?"40px":"0px")};
+TB.addEventListener("scroll",fade,{passive:true});addEventListener("resize",fade);
 const remark=()=>{if(!$("#w-today").hidden)marks()};
 addEventListener("resize",remark);document.fonts.ready.then(remark);
 tabs.forEach((t,i)=>{t.onclick=()=>go(t.id.slice(2));t.onkeydown=e=>{const d=e.key==="ArrowLeft"?1:e.key==="ArrowRight"?-1:0;if(d){e.preventDefault();go(tabs[(i+d+tabs.length)%tabs.length].id.slice(2),true)}}});
@@ -295,8 +305,11 @@ function mode(m){
 }
 $$("#modes button").forEach(b=>b.onclick=()=>mode(b.dataset.mode));mode("map");
 const V=$("#viewer");
-$$("[data-view]").forEach(b=>b.onclick=()=>{const [t,u]=VIEWS[b.dataset.view];$("#vt").textContent=t;$("#vo").href=u;$("#vf").src=u;V.showModal()});
-$("#vc").onclick=()=>V.close();V.onclose=()=>{if(!V.open)$("#vf").src="about:blank"};
-go(location.hash.slice(1)||"vision");
+$$("[data-view]").forEach(b=>b.onclick=()=>{const [t,u]=VIEWS[b.dataset.view];$("#vt").textContent=t;$("#vo").href=u;$("#vf").src=u;history.pushState({v:1},"",location.hash);V.showModal()});
+$("#vc").onclick=()=>V.close();// A fresh frame on close: changing an iframe's src would add Back-button entries.
+V.onclose=()=>{if(history.state&&history.state.v)history.back();const f=$("#vf"),n=f.cloneNode();n.removeAttribute("src");f.replaceWith(n)};
+addEventListener("popstate",()=>{if(V.open)V.close()});
+addEventListener("hashchange",()=>go(location.hash.slice(1)));
+go(location.hash.slice(1)||"vision");fade();document.fonts.ready.then(fade);
 </script>
 </body></html>
