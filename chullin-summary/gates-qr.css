@@ -1,0 +1,9 @@
+/* קוד סריקה לעמוד המבואות בראש כל כרזת מסכת */
+.sheet .sheet-header{position:relative}
+.sheet .gates-qr{position:absolute;top:50%;transform:translateY(calc(-50% - 1.5mm));display:flex;direction:rtl;align-items:center;gap:2mm;z-index:2}
+.sheet .gates-qr img{display:block;width:var(--qr,20mm);height:var(--qr,20mm);order:2}
+.sheet .gates-qr p{margin:0;width:var(--tw,31mm);text-align:right;color:#15375f;line-height:1.25}
+.sheet .gates-qr strong{display:block;font-size:8.2pt;text-wrap:balance}
+.sheet .gates-qr span{display:block;font-size:6.6pt;margin-top:.8mm;color:#9b673e;text-wrap:balance}
+.sheet .gates-qr bdi{display:block;font-size:5.4pt;margin-top:.8mm;color:#5d7085}
+@media screen and (max-width:900px){.sheet .title-block{left:0!important}.sheet .gates-qr{position:static;transform:none;justify-content:center;grid-column:1/-1}}
